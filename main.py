@@ -1,26 +1,18 @@
-"""Instant noodles' one-line Yelp review, round 3.
-
-The packet rates the 2 a.m. ritual it gets boiled for: this time the
-owner is not even eating first, he is using the steam as skincare.
-"""
-
 import os
 
 LINE = (
-    "Three stars. He held his face over my steam for 40 seconds and "
-    "called it skincare. At 2:17 a.m. I am a $0.30 spa treating a man "
-    "who won't sleep."
+    "Five stars. I sat in the drawer labelled 'for emergencies' since 2023. "
+    "Tonight is a Tuesday. I have been promoted."
 )
 
 
-def main() -> None:
-    # Gate: one line of 1-199 characters, no double spaces, no newlines.
-    assert 1 <= len(LINE) <= 199
-    assert "\n" not in LINE and "  " not in LINE
+def main():
+    assert 1 <= len(LINE) <= 199, "line outside the 1-199 gate"
+    assert "\n" not in LINE and "  " not in LINE, "line must stay one clean line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
