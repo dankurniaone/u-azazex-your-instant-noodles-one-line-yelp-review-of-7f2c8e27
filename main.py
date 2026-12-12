@@ -1,22 +1,19 @@
-#!/usr/bin/env python3
-"""Instant noodles' one-line Yelp review, round 7."""
-
 import os
 
 LINE = (
-    "Four stars. He tells me things at 2:17 a.m. he won't tell his "
-    "therapist at $180 an hour. I charge 30 cents and I still know "
-    "about the ex."
+    "Five stars. I'm the only thing in this kitchen with an expiry date "
+    "he respects. He threw out the milk at midnight, then ate me at "
+    "2:40 a.m. three months past mine."
 )
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 199, "line outside the 1-199 gate"
+def main():
+    assert 1 <= len(LINE) <= 199, "entry must fit the 1-199 char gate"
     assert "\n" not in LINE and "  " not in LINE, "one clean line only"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
 
 
 if __name__ == "__main__":
